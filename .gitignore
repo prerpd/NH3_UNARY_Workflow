@@ -1,0 +1,15 @@
+# SignacX data (DO NOT UPLOAD)
+*workspace/
+signac_statepoint_index.gz
+*.log
+*slurm*
+*ztb
+*cif
+*xyz
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# System files
+.DS_Store

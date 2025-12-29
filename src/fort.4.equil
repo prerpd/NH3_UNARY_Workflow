@@ -1,0 +1,407 @@
+
+ &mc_shared
+     seed=          SEED
+     nbox=           2
+     nmolty=         NMOLTY
+     nchain=         NCHAIN
+     nstep=          NSTEPEQUIL
+     lstop= F
+     iratio=          500
+     rmin=   1.20000000000000
+     softcut=   100.000000000000
+     linit= F
+     lreadq= F
+ /
+
+
+ &analysis
+     iprint=          1000
+     imv=         1000
+     iblock=          10000
+     iratp=           10
+     idiele=           1000000
+     iheatcapacity=       100000
+     ianalyze=        500
+     nbin=         250
+     lrdf= F
+     lintra= F
+     lstretch= F
+     lgvst= F
+     lbend= F
+     lete= F
+     lrhoz= F
+     bin_width=  0.200000000000000
+     lucall= F
+     nvirial=           0
+     starvir=  0.000000000000000E+000
+     stepvir=  0.000000000000000E+000
+     ntemp=           0
+ /
+
+
+
+ &mc_volume
+     tavol=  0.400000000000000
+     iratv=         500
+     pmvlmt=  0.000000000000000        1.00000000000000
+     nvolb=           1
+     pmvolb=   1.00000000000000
+     box5=           1
+     box6=           2
+     pmvol = PMVOL
+     pmvolx=  0.000000000000000E+000
+     pmvoly=  0.000000000000000E+000
+     rmvolume=  1000
+     allow_cutoff_failure = 1
+ /
+
+
+ &mc_swatch
+     pmswat=  0.000000000000000E+000
+     nswaty=           1
+     pmsatc=   1.00000000000000
+ /
+
+
+ &mc_swap
+     pmswap=  PMSWAP
+     pmswmt=  0.00 0.00 0.00  0.00  0.00  PMSWAP6  PMSWAP7  PMSWAP8
+ /
+
+
+ &mc_cbmc
+     rcutin=   5.00000000000000
+     pmcb=  0.00
+     pmcbmt=   0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+     pmall=  0.0E+000 0.0E+000 0.0E+000 0.0E+000 0.0E+000 0.0E+000 0.0E+000 0.0E+000
+     nchoi1=          32    32    32    32    32    32    32    32
+     nchoi=           16    16    16    16    16    16    16    16
+     nchoir=          16    16    16    16    16    16    16    16
+     nchoih=           1     1     1     1     1     1     1     1
+     nchtor=         100   100   100   100   100   100   100   100
+     nchbna=        1000  1000  1000  1000  1000  1000  1000  1000
+     nchbnb=        1000  1000  1000  1000  1000  1000  1000  1000
+     icbdir=           0     0     0     0     0     0     0     0
+     icbsta=           0     0     0     0     0     0     0     0
+     rbsmax=   3.50000000000000
+     rbsmin=   2.50000000000000
+     avbmc_version=           0
+     pmbias=  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0
+     pmbsmt=  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0
+     pmbias2= 0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0
+     pmfix=   0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0  0.0d0
+     lrig= F
+     lpresim= F
+     iupdatefix=         100
+ /
+
+
+
+ &mc_simple
+     armtra=  1.000000000000000E-002
+     rmtra=  0.300000000000000
+     rmrot=  0.400000000000000
+     tatra=  0.500000000000000
+     tarot=  0.50000000000000
+     pmtra=  PMTRA
+     pmtrmt=   0.00 0.00 0.00  0.00  PMTRA5  PMTRA6  PMTRA7  PMTRA8
+     pmromt=   0.00 0.00 0.00  0.00  PMROT5  PMROT6  PMROT7  PMROT8
+ /
+
+
+
+SIMULATION_BOX
+!zeolite box
+! boxlx boxly boxlz rcut kalp rcutnn numDimensionIsIstropic lsolid lrect lideal ltwice temperature pressure
+  51.474 51.474 51.474 RCUT1  0.200  0.000 0  T  F  F  F TEMPERATURE     PRESSURE
+! nchain_1 ... nchain_nmolty ghost_particles
+ZB1 ZB2 ZB3 ZB4 ZB5 0 0 0 0
+! inix iniy iniz inirot inimix zshift dshift use_linkcell rintramax
+6 6 7 10 0  0.0  3.256 F 0.0
+! boxlx boxly boxlz rcut kalp rcutnn numDimensionIsIstropic lsolid lrect lideal ltwice temperature pressure
+  BOX2L BOX2L BOX2L RCUT2  0.0164  0.000 3  F  F  F  F TEMPERATURE     PRESSURE
+! nchain_1 ... nchain_nmolty ghost_particles
+0 0 0 0 0 NB6 NB7 NB8 0
+! inix iniy iniz inirot inimix zshift dshift use_linkcell rintramax
+BOX2INIX BOX2INIX BOX2INIX 10 0  0.0 DSHIFT F 0.0
+END SIMULATION_BOX
+
+
+MOLECULE_TYPE
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- Si_ZEO
+1 1 1 1 1 1  T  F  F  F  F  F 0.0 0 100000
+! unit ntype leaderq
+1 177 1
+! stretching
+0
+! bending
+0
+! torsion
+0
+
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- O_ZEO
+1 1 1 1 1 1  T  F  F  F  F  F 0.0 0 100000
+! unit ntype leaderq
+1 178 1
+! stretching
+0
+! bending
+0
+! torsion
+0
+
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- Al_ZEO
+1 1 1 1 1 1  T  F  F  F  F  F 0.0 0 100000
+! unit ntype leaderq
+1 176 1
+! stretching
+0
+! bending
+0
+! torsion
+0
+
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- K1_ZEO
+1 1 1 1 1 1  T  F  F  F  F  F 0.0 0 100000
+! unit ntype leaderq
+1 179 1
+! stretching
+0
+! bending
+0
+! torsion
+0
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- K2_ZEO
+1 1 1 1 1 1  T  F  F  F  F  F 0.0 0 100000
+! unit ntype leaderq
+1 180 1
+! stretching
+0
+! bending
+0
+! torsion
+0
+
+!----------------------------------------------------Vapor box--------------------------------------------------------------!
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- N2_molecule
+3 3 3 3 3 3  T  F  T  T  F  F 0.0 0 100000
+! n, growpoint_1 ... growpoint_n
+0
+! unit ntype leaderq
+1 503 1
+! stretching
+1
+2 601
+! bending
+1
+2 3 701
+! torsion
+0
+! unit ntype leaderq
+2 504 2
+! stretching
+2
+1 601
+3 601
+! bending
+0
+! torsion
+0
+! unit ntype leaderq
+3 503 3
+! stretching
+1
+2 601
+! bending
+1
+2 1 701
+! torsion
+0
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- H2_molecule
+3 3 3 3 3 3  T  F  T  T  F  F 0.0 0 100000
+! n, growpoint_1 ... growpoint_n
+0
+! unit ntype leaderq
+1 505 1
+! stretching
+1
+2 602
+! bending
+1
+2 3 702
+! torsion
+0
+! unit ntype leaderq
+2 506 2
+! stretching
+2
+1 602
+3 602
+! bending
+0
+! torsion
+0
+! unit ntype leaderq
+3 505 3
+! stretching
+1
+2 602
+! bending
+1
+2 1 702
+! torsion
+0
+! nunit nugrow ncarbon maxcbmc maxgrow iring lelect lring lrigid lbranch lsetup lq14scale qscale iurot isolute -- NH3_molecule
+5 5 5 5 5 5 T  F  T  T  F  F 0.0 0 100000
+! n, growpoint_1 ... growpoint_n
+0
+! unit ntype leaderq
+1 507 1
+! stretching
+4
+2 603
+3 603
+4 603
+5 604
+! bending
+0
+! torsion
+0
+! unit ntype leaderq
+2 508 2
+! stretching
+1
+1 603
+! bending
+3
+1 3 703
+1 4 703
+1 5 704
+! torsion
+0
+! unit ntype leaderq
+3 508 3
+! stretching
+1
+1 603
+! bending
+3
+1 2 703
+1 4 703
+1 5 704
+! torsion
+0
+! unit ntype leaderq
+4 508 4
+! stretching
+1
+1 603
+! bending
+3
+1 2 703
+1 3 703
+1 5 704
+! torsion
+0
+! unit ntype leaderq
+5 509 5
+! stretching
+1
+1 604
+! bending
+3
+1 2 704
+1 3 704
+1 4 704
+! torsion
+0
+END MOLECULE_TYPE
+
+
+MC_SWATCH
+! moltyp1<->moltyp2 nsampos 2xncut
+1 2 1 1 1
+! gswatc 2x(ifrom, iprev)
+1 0 1 0
+! splist
+1 1
+! nswtcb pmswtcb
+1  1.00
+! box numbers
+1 2
+END MC_SWATCH
+
+
+MC_SWAP
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+! nswapb pmswapb
+1  1.00
+! box1 box2
+1 2
+END MC_SWAP
+
+
+
+SAFE_CBMC
+END SAFE_CBMC
+
+
+INTERMOLECULAR_EXCLUSION
+! mol_1 bead_1 mol_2 bead_2
+END INTERMOLECULAR_EXCLUSION
+
+
+INTRAMOLECULAR_SPECIAL
+! inclmol inclbead_1 inclbead_2 inclsign ofscale ofscale2
+END INTRAMOLECULAR_SPECIAL
+
+
+INTRAMOLECULAR_OH15
+! ainclmol ainclbead_1 ainclbead_2 a15type
+END INTRAMOLECULAR_OH15
+
+UNIFORM_BIASING_POTENTIALS
+! for each molecule type, give nbox values
+0.0d0 0.0d0
+0.0d0 0.0d0
+0.0d0 0.0d0
+0.0d0 0.0d0
+0.0d0 0.0d0
+0.0d0 0.0d0
+0.0d0 0.0d0
+0.0d0 0.0d0
+END UNIFORM_BIASING_POTENTIALS
+
+
+SPECIFIC_ATOM_TRANSL
+! How many atoms should we be performing translations on?
+! What is the index of those atoms in their respective molecules?
+! What is the molecule type for each atom?
+END SPECIFIC_ATOM_TRANSL
