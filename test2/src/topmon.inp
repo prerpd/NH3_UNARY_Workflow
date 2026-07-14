@@ -1,0 +1,161 @@
+
+ &io
+    file_input  ='fort.4'
+    file_restart='fort.77'
+    file_struct ='input_struc.xyz'
+    file_run    ='run1a.dat'
+    file_movie  ='movie1a.dat'
+    file_traj   ='fort.12'
+    io_output   = 2
+    run_num     = 1
+    suffix      = a
+    L_movie_xyz = T
+ /
+
+
+ &system
+     lnpt=	      T
+     lgibbs= 	      T
+     lgrand=	    F
+     lanes= 	    F
+     lvirial= 	    F
+     lmipsw= 	    F
+     lexpee= 	    F
+     ldielect= 	    F
+     lpbc= 	      T
+     lpbcx= 	      T
+     lpbcy= 	      T
+     lpbcz= 	      T
+     lfold= 	      T
+     lijall= 	    F
+     lchgall= 	    F
+     lewald= 	      T
+     lcutcm= 	      T
+     ltailc= 	      T
+     lshift= 	    F
+     ldual=	      T
+     L_Coul_CBMC=   T
+     lneigh= 	    F
+     lexzeo= 	      T
+     lslit= 	    F
+     lgraphite=     F
+     lsami= 	    F
+     lmuir= 	    F
+     lelect_field=  F
+     lgaro= 	    F
+     lionic= 	    F
+     L_Ewald_Auto=    T
+     lmixlb= 	      T
+     lmixjo=        F
+     L_spline=      F
+     L_linear=      F
+     L_vib_table=   F
+     L_bend_table=  F
+     L_elect_table= F
+ /
+
+
+ &zeolite_in
+    file_zeocoord           ='ZEO_NAME.cif'
+    dgr                     = 0.1d0
+    file_ztb                ='ZEO_NAME.ztb'
+    file_supercell          ='ZEO_NAME_supercell_detect.pdb'
+    n_pieces_ztb            = 400
+    requiredPrecision       = 0.01d0
+    num_points_interpolation= 6
+    upperLimit              = 1.0d8
+    ltailcZeo               = T
+    ltestztb                = F
+    lpore_volume            = F
+    volume_probe            = 124
+    volume_nsample          = 40000
+    lsurface_area           = F
+    area_probe              = 124
+    area_nsample            = 5000
+ /
+
+
+ATOMS
+!i type(i) epsi(i) sigi(i) q(i) mass(i) chemid(i) chname(i) [Angstrom, Kelvin, a.u.]; type 1: Lennard-Jones
+114 1   78.0000  3.15400  0.0000  15.9990000 O   #TIP4P O water
+115 1    0.0000  0.00000  0.5200   1.0079000 H   #TIP4P H water
+116 1    0.0000  0.00000 -1.0400   0.0000000 M   #TIP4P M water
+176   1    0       1.0     0     26.981539 Al        # O (fake) monomer backbone TraPPE-zeo
+177   1    22      2.3     1.5   28.0855000 Si        # Si TraPPE-Zeo J. Phys. Chem. C 2013, 117, 24375▒~H~R24387
+178   1    53      3.3    -0.75  15.9998000 O         # O TraPPE-Zeo J. Phys. Chem. C 2013, 117, 24375▒~H~R24387
+179   1    0       1.0     0     40.07800 K2        # O (fake) monomer backbone TraPPE-zeo
+180   1    0       1.0     0     40.07800 K1        # O (fake) monomer backbone TraPPE-zeo
+
+201 1  148.0000  3.73000  0.0000  16.0430000 C   #Tr-UA CH4 alkane
+
+202 1   98.0000  3.75000  0.0000  15.0347000 C   #Tr-UA CH3 ethane
+203 1   46.0000  3.95000  0.0000  14.0268000 C   #Tr-UA CH2 alkane
+
+204 1   98.0000  3.75000  0.0000  15.0347000 C   #Tr-UA CH3 propane
+205 1   46.0000  3.95000  0.0000  14.0268000 C   #Tr-UA CH2 propane
+
+206 1   98.0000  3.75000  0.0000  15.0347000 C   #Tr-UA CH3 pentane
+207 1   46.0000  3.95000  0.0000  14.0268000 C   #Tr-UA CH2 pentane
+
+208 1   98.0000  3.75000  0.0000  15.0347000 C   #Tr-UA CH3 hexane
+209 1   46.0000  3.95000  0.0000  14.0268000 C   #Tr-UA CH2 hexane
+
+210 1   36.0000  3.31000 -0.5000  14.0067400 N   #TraPPE N in N2
+211 1    0.0000  0.00000  1.0000   0.0000000 M   #TraPPE COM in N2
+
+212 1   27.0000  2.80000  0.7000  12.0110000 C   #TraPPE C in CO2
+213 1   79.0000  3.05000 -0.3500  15.9990000 O   #TraPPE O in CO2
+
+214 1   98.0000  3.75000  0.1800  15.0347000 C   #Tr-UA CH3 thiol J. Phys. Chem. B 109, 24100-24107 (2005)
+215 1  185.0000  3.62000 -0.4500  32.0700000 S   #Tr-UA S thiol J. Phys. Chem. B 109, 24100-24107 (2005)
+216 1    0.0000  0.00000  0.2700   1.0079000 H   #Tr-UA H thiol J. Phys. Chem. B 109, 24100-24107 (2005)
+
+!vapor box section
+
+503   1    36.0    3.310  -0.482 14.0067400 N1        # N TraPPE AIChE J. 47, 1676-1682 (2001)
+504   1    0.0     0.0     0.964  0.0000000 M1        # M charge TraPPE AIChE J. 47, 1676-1682 (2001)
+505   1    8.06    3.030   0.470 1.00790000 H2        # H TraPPE Sun et al. Fingerprinting nanoporous materials for hydrogen
+506   1    0.0     0.0    -0.940  0.0000000 M2        # M charge TraPPE Sun et al. Fingerprinting nanoporous materials
+507   1    185.0   3.42    0.0   14.0067400 N3        # N TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+508   1    0.0     0.0     0.41  1.00790000 H3        # H TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+509   1    0.0     0.0    -1.23   0.0000000 M3        # M TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+
+
+END ATOMS
+
+NONBOND
+!i j type(ij) epsi(ij) sigi(ij) [Angstrom, Kelvin, a.u.]; type 1: Lennard-Jones
+END NONBOND
+
+BONDS
+!i type(i) brvib(i) brvibk(i) [Angstrom]; type 1: U = brvibk * ( r_ij - brvib ) ^ 2
+301 1 1.54000   0.00000 #TraPPE CHx-CHy
+302 1 1.82000   0.00000 #TraPPE CHx-S
+303 1 1.34000   0.00000 #TraPPE S-H
+304 1 0.55      0.00000 # N-M bond       TraPPE AIChE J. 47, 1676-1682 (2001)
+305 1 1.16000   0.00000 #TraPPE C-O
+
+
+601   1    0.55      0  # N-M bond       TraPPE AIChE J. 47, 1676-1682 (2001)
+602   1    0.3705    0  # H-M bond       TraPPE Sun et al. Fingerprinting nanoporous materials
+603   1    1.0124    0  # H-NH2 bond       TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+604   1    0.0800    0  # M-NH3 bond       TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+END BONDS
+
+ANGLES
+!i type(i) brben(i) brbenk(i) [degree]; type 1: U = brbenk * ( theta_ijk - brben ) ^ 2 [radian]
+401 1 114.0000   31250.0 #TraPPE CHx-(CH2)-CHy
+402 1  96.0000   16915.0 #TraPPE CHx-(S)-H
+403 1 180.0000         0 # N-M-N angle       TraPPE AIChE J. 47, 1676-1682 (2001)
+404 1 180.0000         0 #TraPPE O=(C)=O
+
+701   1    180      0   # N-M-N angle       TraPPE AIChE J. 47, 1676-1682 (2001)
+702   1    180      0   # N-H-N angle       TraPPE Sun et al. Fingerprinting nanoporous materials
+703   1    106.68   0   # H-(N)[-H]-H angle  TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+704   1    67.88    0   # H-(N)[-H2]-M angle TraPPE Collect. Czech. Chem. Commun. 75, 577-591 (2010)
+END ANGLES
+
+DIHEDRALS
+!i type(i) vtt0(i) vtt1(i) vtt2(i) vtt3(i); !!!check vtorso.f, calctor.f!!!
+501 1  0.0  355.030  -68.190  791.320 #TraPPE CHx-(CH2)-(CH2)-CHy
+END DIHEDRALS

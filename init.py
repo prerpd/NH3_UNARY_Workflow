@@ -1,21 +1,22 @@
+import os
+from pathlib import Path
+
 import signac
 import numpy as np
 #import unyt as u
 
 
 def init_project():
-
-
     rcut1 = 14
 
 
     # Initialize project
-    project = signac.init_project("test1")
+    project = signac.init_project("test2")
 
     #List of zeolite structures
 
     zeo_list = [
-        'MFI-1',
+        "MFI-1",
     ]
 
     # Define temperature
@@ -33,8 +34,7 @@ def init_project():
 
     #NMOL
     n_molecule_type = 1
-
-    n_molecule_list = ['NH3']
+    n_molecule_list = ["NH3"]
 
     n_molecules =  [
 
@@ -48,9 +48,8 @@ def init_project():
 
 ]
 
-    # Seeds
-    seeds = list(range(1,5))
-    #box_lengths, 1 of each pressure
+    seeds = list(range(1, 5))
+
     boxl = [
 300.8,
 250.3,

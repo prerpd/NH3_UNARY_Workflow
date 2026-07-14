@@ -32,6 +32,9 @@ class Msi(DefaultSlurmEnvironment):  # Grid(StandardEnvironment):
 
 def mc3s_exec():
     """Return the path of MCCCS-MN executable."""
+    executable = os.environ.get("MCCCS_MN_EXECUTABLE")
+    if executable:
+        return executable
     return "/users/8/prern003/Software/MCCCS_MN/MCCCS-MN/exe-20250625/src/topmon"
 
 
@@ -322,7 +325,7 @@ def all_prod_replicates_done(job):
 def preeq_finished(job):
     """Check if melt stage is finished."""
     step = "preeq"
-    run_file = job.fn(f"/run.{step}")
+    run_file = job.fn(f"run.{step}")
     if job.isfile(f"run.{step}"):
         with open(run_file) as myfile:
             return "Program ended" in myfile.read()
@@ -333,7 +336,7 @@ def preeq_finished(job):
 def eqrcut_finished(job):
     """Check if melt stage is finished."""
     step = "eqrcut"
-    run_file = job.fn(f"/run.{step}")
+    run_file = job.fn(f"run.{step}")
     if job.isfile(f"run.{step}"):
         with open(run_file) as myfile:
             return "Program ended" in myfile.read()
@@ -350,7 +353,7 @@ def equil_finished(job):
     except (KeyError, AttributeError):
         step = "equil" + "0"
 
-    run_file = job.fn(f"/run.{step}")
+    run_file = job.fn(f"run.{step}")
     if job.isfile(f"run.{step}"):
         with open(run_file) as myfile:
             return "Program ended" in myfile.read()
@@ -368,7 +371,7 @@ def prod_finished(job):
         step = "prod" + str(job.doc.prod_replicates_done - 1)
     except (KeyError, AttributeError):
         step = "prod" + "0"
-    run_file = job.fn(f"/run.{step}")
+    run_file = job.fn(f"run.{step}")
     if job.isfile(f"run.{step}"):
         with open(run_file) as myfile:
             return "Program ended" in myfile.read()
@@ -403,10 +406,10 @@ def copy_files(job):
     """Copy the files for simulation from engine_input folder."""
     print("Copying files from the root directory to workspace.")
     for file in glob(
-        Project().root_directory()
+        Project().path
         + "/src/fort.4.*"
     ):
-        shutil.copy(file, job.workspace() + "/")
+        shutil.copy(file, job.path + "/")
 
 @ex
 @Project.post(has_input_struc_files)
@@ -415,10 +418,10 @@ def copy_input_struc_files(job):
     """Copy the files for simulation from engine_input folder."""
     print("Copying files from the root directory to workspace.")
     for file in glob(
-        Project().root_directory()
+        Project().path
         + "/src/input_struc.xyz"
     ):
-        shutil.copy(file, job.workspace() + "/")
+        shutil.copy(file, job.path + "/")
 
 @ex
 @Project.post(has_zeolite_files)
@@ -430,12 +433,12 @@ def copy_zeo_files(job):
     cif_file = zeo_file + '.cif'
     ztb_file = zeo_file + '.ztb'
     for file in glob(
-        Project().root_directory()
+        Project().path
         + "/src/structures/" + zeo_file + ".cif"
     ):
         os.symlink(file, job.fn( cif_file))
     for file in glob(
-        Project().root_directory()
+        Project().path
         + "/src/structures/" + zeo_file + ".ztb"
     ):
         os.symlink(file, job.fn(ztb_file))
@@ -448,15 +451,15 @@ def copy_topmon(job):
     """Copy topmon.inp from root directory to mcccs directory."""
     print("Copying topmon.")
     #shutil.copy(
-    #    Project().root_directory()
+    #    Project().path
     #    + "/src/input_struc.xyz",
-    #    job.workspace() + "/",
+    #    job.path + "/",
     #)
 
     shutil.copy(
-        Project().root_directory()
+        Project().path
         + "/src/topmon.inp",
-        job.workspace() + "/",
+        job.path + "/",
     )
 
 
@@ -617,7 +620,7 @@ def replace_keyword_fort_files_gemc(job):
         "PMTRA",
     ]
     for name in file_names:
-        file_name = job.fn(f"/fort.4.{name}")
+        file_name = job.fn(f"fort.4.{name}")
         i = 0
         for i in range(len(variables)):
             with fileinput.FileInput(file_name, inplace=True) as file:
